@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乡村微网沙盘 · 起步骨架</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <strong>拖动即所见 · 单馈线骨架</strong>
+    <span>项目三 前期练习｜示例数据 · 线性近似 · 非实测</span>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ========== 左：控制区 ========== -->
+    <section class="panel">
+      <h2>控制</h2>
+
+      <label class="field" for="power">
+        末端灌溉泵功率
+        <span class="value"><output id="power-out">0</output> kW</span>
+      </label>
+
+      <!-- 唯一的输入：一个滑块 -->
+      <input id="power" type="range" min="0" max="100" step="1" value="0">
+
+      <p class="tip">
+        拖动上面的滑块，中间线路上的节点颜色会跟着变，
+        右边会说明掉了多少、为什么掉。
+      </p>
+    </section>
+
+    <!-- ========== 中：线路图（SVG） ========== -->
+    <section class="panel">
+      <h2>馈线</h2>
+
+      <svg id="feeder" viewBox="0 0 440 140" role="img" aria-label="五节点单馈线示意">
+        <!-- 四条线路：s0 - s3 -->
+        <line id="s0" x1="40"  y1="70" x2="130" y2="70" />
+        <line id="s1" x1="130" y1="70" x2="220" y2="70" />
+        <line id="s2" x1="220" y1="70" x2="310" y2="70" />
+        <line id="s3" x1="310" y1="70" x2="400" y2="70" />
+
+        <!-- 五个节点：n0 - n4 -->
+        <circle id="n0" cx="40"  cy="70" r="10" />
+        <circle id="n1" cx="130" cy="70" r="10" />
+        <circle id="n2" cx="220" cy="70" r="10" />
+        <circle id="n3" cx="310" cy="70" r="10" />
+        <circle id="n4" cx="400" cy="70" r="10" />
+
+        <!-- 节点编号 -->
+        <text x="40"  y="98" class="node-label">根</text>
+        <text x="130" y="98" class="node-label">N1</text>
+        <text x="220" y="98" class="node-label">N2</text>
+        <text x="310" y="98" class="node-label">N3</text>
+        <text x="400" y="98" class="node-label">N4</text>
+
+        <!-- 线路编号 -->
+        <text x="85"  y="58" class="seg-label">L1</text>
+        <text x="175" y="58" class="seg-label">L2</text>
+        <text x="265" y="58" class="seg-label">L3</text>
+        <text x="355" y="58" class="seg-label">L4</text>
+      </svg>
+
+      <div class="legend">
+        <span><i class="dot ok"></i>≥ 0.970</span>
+        <span><i class="dot warn"></i>0.930—0.970</span>
+        <span><i class="dot bad"></i>&lt; 0.930</span>
+      </div>
+    </section>
+
+    <!-- ========== 右：因果说明 ========== -->
+    <section class="panel">
+      <h2>发生了什么</h2>
+
+      <dl class="readout">
+        <dt>末端电压</dt>
+        <dd><span id="v-end">0.972</span> p.u.</dd>
+
+        <dt>较空载跌落</dt>
+        <dd><span id="drop-end">0.028</span> p.u.</dd>
+
+        <dt>本次负荷占比</dt>
+        <dd><span id="share">0</span> %</dd>
+      </dl>
+
+      <p id="summary" class="summary">尚未加灌溉负荷。末端 0.972 p.u.，为线路本身的基础压降。</p>
+    </section>
+
+  </main>
+
+</body>
+</html>
